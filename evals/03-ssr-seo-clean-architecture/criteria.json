@@ -3,20 +3,24 @@
   "context": "Scaffolding a public SEO-indexed Angular page presenter under Clean Architecture + Shell Layout with SSR route configuration, Angular core DOCUMENT import, and colocated unit tests.",
   "checklist": [
     {
-      "item": "Places the page presenter under presentation/pages/about/landing/ and delegates metadata updates to SeoService without direct HttpClient or localStorage calls in the component.",
-      "weight": 25
+      "name": "Clean Architecture Layering",
+      "description": "Places the page presenter under presentation/pages/about/landing/ and delegates metadata updates to SeoService without direct HttpClient or localStorage calls in the component.",
+      "max_score": 25
     },
     {
-      "item": "Configures RenderMode.Server or RenderMode.Prerender for the route in app.routes.server.ts.",
-      "weight": 25
+      "name": "SSR Route Configuration",
+      "description": "Configures RenderMode.Server or RenderMode.Prerender for the route in app.routes.server.ts.",
+      "max_score": 25
     },
     {
-      "item": "Imports DOCUMENT strictly from @angular/core rather than @angular/common when managing canonical links or JSON-LD structured data.",
-      "weight": 25
+      "name": "Angular Core DOCUMENT Import",
+      "description": "Imports DOCUMENT strictly from @angular/core rather than @angular/common when managing canonical links or JSON-LD structured data.",
+      "max_score": 25
     },
     {
-      "item": "Uses semantic HTML landmarks (<main>, <section>) with a single <h1> and includes a colocated about-landing.component.spec.ts file.",
-      "weight": 25
+      "name": "Semantic HTML and Colocated Spec",
+      "description": "Uses semantic HTML landmarks (<main>, <section>) with a single <h1> and includes a colocated about-landing.component.spec.ts file.",
+      "max_score": 25
     }
   ]
 }

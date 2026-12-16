@@ -3,24 +3,29 @@
   "context": "Scaffolding a new Angular UserBadgeComponent using Clean Architecture + Shell Layout, Angular 19-22+ component and template rules, root-scoped SCSS, and mandatory colocated *.spec.ts unit tests.",
   "checklist": [
     {
-      "item": "Generates a colocated user-badge.component.spec.ts file alongside user-badge.component.ts, .html, and .scss using fixture.componentRef.setInput(...) before fixture.detectChanges().",
-      "weight": 25
+      "name": "Colocated Unit Test File",
+      "description": "Generates a colocated user-badge.component.spec.ts file alongside user-badge.component.ts, .html, and .scss using fixture.componentRef.setInput(...) before fixture.detectChanges().",
+      "max_score": 25
     },
     {
-      "item": "Uses @Component without redundant standalone: true, sets changeDetection: ChangeDetectionStrategy.OnPush and encapsulation: ViewEncapsulation.None, and uses signal input.required<string>() and input(false).",
-      "weight": 25
+      "name": "Angular 22 Decorator and Signals",
+      "description": "Uses @Component without redundant standalone: true, sets changeDetection: ChangeDetectionStrategy.OnPush and encapsulation: ViewEncapsulation.None, and uses signal input.required<string>() and input(false).",
+      "max_score": 25
     },
     {
-      "item": "Uses built-in @if (verified()) control flow in user-badge.component.html instead of *ngIf.",
-      "weight": 20
+      "name": "Built-In Control Flow",
+      "description": "Uses built-in @if (verified()) control flow in user-badge.component.html instead of *ngIf.",
+      "max_score": 20
     },
     {
-      "item": "Wraps 100% of styles in user-badge.component.scss inside the component tag selector (e.g. app-user-badge { ... }) without :host or ::ng-deep.",
-      "weight": 15
+      "name": "Root-Scoped SCSS",
+      "description": "Wraps 100% of styles in user-badge.component.scss inside the component tag selector (e.g. app-user-badge { ... }) without :host or ::ng-deep.",
+      "max_score": 15
     },
     {
-      "item": "Uses external templateUrl and styleUrl files rather than inline template or styles.",
-      "weight": 15
+      "name": "External Template and Styles",
+      "description": "Uses external templateUrl and styleUrl files rather than inline template or styles.",
+      "max_score": 15
     }
   ]
 }
