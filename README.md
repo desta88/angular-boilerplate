@@ -1,12 +1,12 @@
-# Angular Boilerplate (Multi-Agent, Angular 19+)
+# Angular Boilerplate (Multi-Agent, Angular 19–22+)
 
-[![Angular](https://img.shields.io/badge/Angular-19%2B%20(v19%20%7C%20v20%20%7C%20v21%2B)-dd0031?logo=angular&logoColor=white)](https://angular.dev)
+[![Angular](https://img.shields.io/badge/Angular-19%20%7C%2020%20%7C%2021%20%7C%2022%2B-dd0031?logo=angular&logoColor=white)](https://angular.dev)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-111827)](https://agentskills.io)
 [![Tessl](https://img.shields.io/badge/Tessl-desta88%2Fangular--boilerplate-2563eb)](https://tessl.io)
 [![Companion Skill](https://img.shields.io/badge/Companion-googlechrome%2Fmodern--web--guidance-0f9d58?logo=googlechrome&logoColor=white)](https://github.com/googlechrome/modern-web-guidance)
 [![Security](https://img.shields.io/badge/Security-Zero--Trust%20Constitution-dc2626)](#zero-trust-security-guardrails)
 
-A production-ready **Angular 19+ (v19, v20, v21+)** scaffolding and governance skill featuring **Clean Architecture + SSR + SEO**, a **Zero-Trust security constitution** (`constitution.md`), **unit testing enabled by default**, built-in companion chaining with Google Chrome's **[`modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** skill, and seamless **multi-agent IDE compatibility** (**Claude Code**, **Cursor**, **Roo Code**, **Windsurf**, **GitHub Copilot**, **Gemini CLI / Antigravity**, and **OpenAI Codex**).
+A production-ready **Angular 19–22+ (v19, v20, v21, v22+)** scaffolding and governance skill featuring **Clean Architecture + SSR + SEO**, a **Zero-Trust security constitution** (`constitution.md`), **unit testing enabled by default**, built-in companion chaining with Google Chrome's **[`modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** skill, and seamless **multi-agent IDE compatibility** (**Claude Code**, **Cursor**, **Roo Code**, **Windsurf**, **GitHub Copilot**, **Gemini CLI / Antigravity**, and **OpenAI Codex**).
 
 ---
 
@@ -18,7 +18,7 @@ A production-ready **Angular 19+ (v19, v20, v21+)** scaffolding and governance s
 - [How It Works (Step-by-Step Execution)](#how-it-works-step-by-step-execution)
 - [What Gets Generated in Your Project](#what-gets-generated-in-your-project)
 - [Clean Architecture & Dependency Rules](#clean-architecture--dependency-rules)
-- [Angular 19+ & SSR / SEO Standards](#angular-19--ssr--seo-standards)
+- [Angular 19–22+ & SSR / SEO Standards](#angular-1922--ssr--seo-standards)
 - [Zero-Trust Security Guardrails](#zero-trust-security-guardrails)
 - [CI/CD Pipeline (GitHub Actions)](#cicd-pipeline-github-actions)
 - [Repository Structure](#repository-structure)
@@ -31,7 +31,7 @@ A production-ready **Angular 19+ (v19, v20, v21+)** scaffolding and governance s
 2. **Stop Repeating Setup & Guardrails:** Codifies folder structures, SSR safety, SEO standards, unit testing rules, and styling conventions once so every AI agent enforces them automatically across projects.
 3. **Zero-Trust Protection Against AI Credential Leaks:** Strictly forbids AI agents and developers from reading `.env` or secret files, keeps secret keys out of client-side Angular bundles, enforces centralized `DOMPurify` sanitization for `[innerHTML]`, and isolates SSR state to prevent cross-request data leaks.
 4. **True Multi-Agent Consistency Across Teams:** Automatically generates lightweight IDE bridges (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, `.github/copilot-instructions.md`) pointing to `constitution.md` as the **Single Source of Truth**—ensuring every teammate gets identical behavior regardless of which AI IDE they use.
-5. **Modern Angular 19+ Best Practices by Default:** Enforces standalone-by-default components (no redundant `standalone: true`), Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `ChangeDetectionStrategy.OnPush`, `ViewEncapsulation.None` with strict root-tag SCSS scoping, `inject()` DI, and `@defer` incremental hydration.
+5. **Angular 22+ Ready by Default:** Enforces modern Angular 19–22+ standards with zero deprecated APIs—standalone-by-default components (no redundant `standalone: true`), built-in `@if` / `@for` / `@switch` control flow (no `*ngIf`/`*ngFor`), `DOCUMENT` imported from `@angular/core`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `ChangeDetectionStrategy.OnPush`, `ViewEncapsulation.None` with root-scoped SCSS, `inject()` DI, and `@defer` incremental hydration.
 6. **Production-Safe CI/CD & Quality Gates:** Ships with a hardened `.gitignore` and a GitHub Actions workflow that runs unit tests (`npm test -- --watch=false`) and production builds (`npm run build`) only on `main` pushes and PRs—saving CI minutes on feature branches.
 
 ---
@@ -75,12 +75,12 @@ Clone this repository and run the installer script to register the skill globall
 
 ## How It Works (Step-by-Step Execution)
 
-Once installed, open any Angular 19+ project in your AI IDE and ask the agent to *"apply angular-boilerplate standards"* or *"scaffold a new Angular 19+ project"*. The agent executes 4 automated steps:
+Once installed, open any Angular 19–22+ project in your AI IDE and ask the agent to *"apply angular-boilerplate standards"* or *"scaffold a new Angular 22 project"*. The agent executes 4 automated steps:
 
 1. **Step 0 — Companion Skill Check:** Checks local/global skill directories for `modern-web-guidance`. If already installed, skips; if missing, installs `googlechrome/modern-web-guidance` automatically.
 2. **Step 1 — Project Parameter Gathering:** Confirms `<app-name>` (from `angular.json`) and `<deploy-target>` (`cloudflare-pages`, `docker-cloud-run`, or `build-only`).
 3. **Step 2 — Boilerplate & Multi-Agent Bridge Generation:** Writes `constitution.md`, IDE bridge files, hardened `.gitignore`, `.env.example`, and `.github/workflows/ci-cd.yml`.
-4. **Step 3 & 4 — Invariant Enforcement & Verification:** Enforces Clean Architecture, SSR/SEO, Zero-Trust security, and verifies the build via `npm test -- --watch=false` and `npm run build`.
+4. **Step 3 & 4 — Invariant Enforcement & Verification:** Enforces Clean Architecture, Angular 22+ API compliance, SSR/SEO, Zero-Trust security, and verifies the build via `npm test -- --watch=false` and `npm run build`.
 
 ---
 
@@ -88,7 +88,7 @@ Once installed, open any Angular 19+ project in your AI IDE and ask the agent to
 
 | File / Path | Purpose |
 | :--- | :--- |
-| `constitution.md` | **Single Source of Truth** containing all Clean Architecture, Angular 19+, SSR, SEO, and Zero-Trust security rules. |
+| `constitution.md` | **Single Source of Truth** containing all Clean Architecture, Angular 19–22+, SSR, SEO, and Zero-Trust security rules. |
 | `AGENTS.md` | Instruction bridge for OpenAI Codex, Roo Code, Windsurf, Gemini CLI / Antigravity, and open-standard agents. |
 | `CLAUDE.md` | Instruction bridge for Claude Code. |
 | `.cursor/rules/constitution.mdc` | Always-applied Cursor rule (`alwaysApply: true`) pointing to `constitution.md`. |
@@ -126,13 +126,15 @@ src/app/
 
 ---
 
-## Angular 19+ & SSR / SEO Standards
+## Angular 19–22+ & SSR / SEO Standards
 
 - **Standalone by Default:** No redundant `standalone: true` in `@Component`, `@Directive`, or `@Pipe` decorators.
+- **Built-In Control Flow Only (Angular 22+ Compliant):** Uses `@if`, `@for` (with `track`), and `@switch`—legacy `*ngIf`, `*ngFor`, and `*ngSwitch` directives are forbidden.
+- **Angular 22+ Core Imports & Lifecycle Hooks:** Imports `DOCUMENT` strictly from `@angular/core` (never `@angular/common`) and uses `afterNextRender()` / `afterEveryRender()` (never deprecated `afterRender()`).
 - **Explicit Change Detection & Encapsulation:** Every `@Component` configures `changeDetection: ChangeDetectionStrategy.OnPush` and `encapsulation: ViewEncapsulation.None`.
-- **Signals-First State:** Uses `signal()`, `computed()`, `input()`, `output()`, and `effect()` alongside `inject()` DI (no constructor parameter injection).
+- **Signals-First State:** Uses `signal()`, `computed()`, `input()`, `output()`, and `effect()` alongside `inject()` DI (no constructor parameter injection), ready for Zoneless change detection.
 - **Strict Root-Scoped SCSS:** Component stylesheets wrap 100% of rules inside the exact component tag selector (e.g., `app-hero-section { ... }`)—`:host` and `::ng-deep` are forbidden.
-- **Colocated Unit Tests:** Every component and service includes a colocated `*.spec.ts` file verified via `npm test -- --watch=false`.
+- **Colocated Unit Tests:** Every component and service includes a colocated `*.spec.ts` file executed via modern `@angular/build:unit-test` (Vitest) / `npm test -- --watch=false` (no deprecated Karma setup).
 - **Crawlable SSR & SEO:** Configures `RenderMode.Server` or `RenderMode.Prerender` in `app.routes.server.ts`, sets `<title>`, meta descriptions, Open Graph, canonical URLs, and JSON-LD via `SeoService`, and optimizes LCP/CLS with `NgOptimizedImage` (`priority`) and `@defer (on viewport; hydrate on viewport)`.
 
 ---

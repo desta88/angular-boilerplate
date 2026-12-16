@@ -1,10 +1,10 @@
 ---
 name: angular-boilerplate
-description: Scaffold a production-ready Angular 19+ (v19, v20, v21+) Clean Architecture, SSR, and SEO project with Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), automatic companion skill setup (googlechrome/modern-web-guidance), secret protection, and CI/CD with unit tests enabled by default. Use when starting a new Angular 19+ web app, generating project boilerplate, or enforcing cross-agent security, SEO, and architecture rules.
+description: Scaffold a production-ready Angular 19–22+ (v19, v20, v21, v22+) Clean Architecture, SSR, and SEO project with Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), automatic companion skill setup (googlechrome/modern-web-guidance), secret protection, and CI/CD with unit tests enabled by default. Use when starting a new Angular 19–22+ web app, generating project boilerplate, or enforcing cross-agent security, SEO, and architecture rules.
 ---
-# Angular Boilerplate (Multi-Agent, Angular 19+)
+# Angular Boilerplate (Multi-Agent, Angular 19–22+)
 
-Bootstrap modern Angular 19+ (v19, v20, v21+) web applications with a standardized Clean Architecture layout, SSR & SEO rules, Zero-Trust security (`constitution.md`), multi-agent IDE instruction bridges, hardened `.gitignore`, and GitHub Actions CI/CD pipelines with unit tests enabled by default.
+Bootstrap modern Angular 19–22+ (v19, v20, v21, v22+) web applications with a standardized Clean Architecture layout, SSR & SEO rules, Zero-Trust security (`constitution.md`), multi-agent IDE instruction bridges, hardened `.gitignore`, and GitHub Actions CI/CD pipelines with unit tests enabled by default.
 
 ## Compatibility
 
@@ -12,15 +12,15 @@ This skill follows the open **Agent Skills** specification and is vendor-agnosti
 
 ## When to Use
 
-- Starting a new Angular 19+ project and needing a standard Clean Architecture, SEO, and security constitution.
+- Starting a new Angular 19–22+ project and needing a standard Clean Architecture, SEO, and security constitution.
 - Setting up automated GitHub Actions CI/CD deployment (`main` branch and PR validation) with unit tests enabled for Cloudflare Pages, Docker/Cloud Run, or custom hosting.
-- Hardening an existing Angular 19+ repository against AI agent credential leaks, XSS, SEO misconfigurations, and SSR state pollution across all team IDEs.
+- Hardening an existing Angular 19–22+ repository against AI agent credential leaks, XSS, SEO misconfigurations, deprecated Angular APIs, and SSR state pollution across all team IDEs.
 
 ## Reference Templates
 
 Bundled reference templates are located in `references/` relative to this skill directory:
 
-- `references/constitution.md` — Full Angular 19+ Clean Architecture, styling, SSR, SEO, and Zero-Trust security constitution (Single Source of Truth).
+- `references/constitution.md` — Full Angular 19–22+ Clean Architecture, styling, SSR, SEO, and Zero-Trust security constitution (Single Source of Truth).
 - `references/agents-bridge.md` — Lightweight pointer content used to wire `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, and `.github/copilot-instructions.md` to `constitution.md`.
 - `references/gitignore.template` — Hardened `.gitignore` blocking `.env`, keys, certificates, and local specs.
 - `references/env.example` — Non-secret public environment contract.
@@ -61,11 +61,11 @@ Read the bundled templates in `references/` and create or update these files at 
 4. `.env.example` from `references/env.example`.
 5. `.github/workflows/ci-cd.yml` from `references/ci-cd.yml` (customize `<app-name>` and `<project-name>`, keeping `npm test -- --watch=false` active in CI/CD).
 
-### 3. Enforce Core Architectural, SEO & Security Invariants
+### 3. Enforce Core Architectural, Angular 22+, SEO & Security Invariants
 
 - **Clean Architecture Dependency Rule**: Inward-only dependencies (`presentation / shared -> core/service -> data -> core/domain`). Keep `core/domain` pure TypeScript and `data` free of Angular/services.
-- **Angular 19+ Component Standards**: Standalone by default (omit redundant `standalone: true`), explicit `ViewEncapsulation.None` and `ChangeDetectionStrategy.OnPush`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `inject()` DI, colocated `*.spec.ts` unit tests, and root-tag scoped `.scss` files (no `:host` or `::ng-deep`).
-- **SSR, SEO & Core Web Vitals**: Configure `RenderMode.Server` or `RenderMode.Prerender` for indexable routes in `app.routes.server.ts`, manage `<title>`, meta description, Open Graph, canonical `<link rel="canonical">`, and JSON-LD structured data via `SeoService`, use `NgOptimizedImage` with `priority` on LCP hero images, and apply `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` for below-the-fold content. Apply `modern-web-guidance` rules when building or auditing web pages.
+- **Angular 19–22+ Component & Template Standards**: Standalone by default (omit redundant `standalone: true`), built-in `@if` / `@for` (with `track`) / `@switch` control flow only (never `*ngIf` / `*ngFor` / `*ngSwitch`), `DOCUMENT` imported from `@angular/core` (never `@angular/common`), explicit `ViewEncapsulation.None` and `ChangeDetectionStrategy.OnPush`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `inject()` DI, colocated `*.spec.ts` unit tests, and root-tag scoped `.scss` files (no `:host` or `::ng-deep`).
+- **SSR, SEO & Core Web Vitals**: Configure `RenderMode.Server` or `RenderMode.Prerender` for indexable routes in `app.routes.server.ts`, manage `<title>`, meta description, Open Graph, canonical `<link rel="canonical">`, and JSON-LD structured data via `SeoService`, use `NgOptimizedImage` with `priority` on LCP hero images, guard browser APIs with `afterNextRender()` / `afterEveryRender()` or `isPlatformBrowser()` (never deprecated `afterRender()`), and apply `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` for below-the-fold content. Apply `modern-web-guidance` rules when building or auditing web pages.
 - **Zero-Trust Security**: Never read or log `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, or `credentials.json`. Never store secret keys in `src/environments/`. Sanitize dynamic Markdown/AI output with `DOMPurify` before binding to `[innerHTML]`.
 
 ### 4. Guide Manual Secrets & Verification
@@ -75,7 +75,8 @@ Read the bundled templates in `references/` and create or update these files at 
 
 ## Gotchas
 
-- **Angular 19+ Standalone Default**: Standalone is the default in Angular 19+; omit redundant `standalone: true` in `@Component` decorators while keeping explicit `changeDetection: ChangeDetectionStrategy.OnPush` and `encapsulation: ViewEncapsulation.None`.
+- **Angular 20–22 Removed/Deprecated APIs**: Never import `DOCUMENT` from `@angular/common` (must be `@angular/core`), never use `*ngIf`/`*ngFor`/`*ngSwitch` (use `@if`/`@for`/`@switch`), never use `afterRender()` (use `afterNextRender()` or `afterEveryRender()`), and prefer `@angular/build:unit-test` (Vitest) over deprecated Karma for new projects.
+- **Angular 19–22+ Standalone Default**: Standalone is the default in Angular 19+; omit redundant `standalone: true` in `@Component` decorators while keeping explicit `changeDetection: ChangeDetectionStrategy.OnPush` and `encapsulation: ViewEncapsulation.None`.
 - **Detached HEAD on Static Hosts**: When deploying to Cloudflare Pages from GitHub Actions, always pass `--branch=main`; otherwise Wrangler treats checkouts as Preview deployments instead of updating Production.
 - **Component Style Budgets**: Angular production builds fail if any component `.scss` exceeds `anyComponentStyle` `maximumError` (default `8kB`). Adjust budgets in `angular.json` when rich section styles exceed `8kB`.
 - **Required Signal Inputs in Specs**: Set initial values with `fixture.componentRef.setInput(...)` before `fixture.detectChanges()` and provide `provideRouter([])` for components using `RouterLink`.

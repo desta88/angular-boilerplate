@@ -9,7 +9,7 @@ if (-not (Test-Path (Join-Path $RepoRoot "SKILL.md"))) {
     exit 1
 }
 
-Write-Host "Installing $SkillName across all AI agents..." -ForegroundColor Cyan
+Write-Host "Installing $SkillName (Angular 19-22+) across all AI agents..." -ForegroundColor Cyan
 
 $AgentSkillDirs = @(
     "$HOME\.claude\skills\$SkillName",

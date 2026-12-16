@@ -1,6 +1,6 @@
-# Project Constitution (Angular 19+ Clean Architecture + SSR + SEO + Zero-Trust)
+# Project Constitution (Angular 19–22+ Clean Architecture + SSR + SEO + Zero-Trust)
 
-Project-specific rules that apply to every change across Angular 19+ (v19, v20, v21+) codebases. These rules are absolute.
+Project-specific rules that apply to every change across Angular 19–22+ (v19, v20, v21, v22+) codebases. These rules are absolute.
 
 ## Architecture (Clean Architecture + Shell Layout)
 
@@ -49,16 +49,18 @@ Dependencies point inward only:
 - Do not use `any` for data crossing a layer boundary; type it.
 - Mark simulated behavior with a `TODO(simulasi)` comment.
 
-### Angular 19+ Component Standards, Performance & Testing
+### Angular 19–22+ Component Standards, Performance & Testing
 
-- **Standalone Default**: Angular 19+ components, directives, and pipes are standalone by default. Do NOT add redundant `standalone: true` in `@Component` decorators.
+- **Standalone Default**: Angular 19–22+ components, directives, and pipes are standalone by default. Do NOT add redundant `standalone: true` in `@Component` decorators.
+- **Built-In Control Flow Only**: Always use Angular's built-in control flow (`@if`, `@for` with `track`, `@switch`). NEVER use legacy structural directives (`*ngIf`, `*ngFor`, `*ngSwitch`), which are deprecated/removed in Angular 20–22+.
+- **Angular 22+ Core Imports**: Always import `DOCUMENT` from `@angular/core` (never from `@angular/common`, which was deprecated in v20 and removed in v22).
 - **Mandatory Component Decorator Settings**: Every `@Component` MUST explicitly configure:
   - `encapsulation: ViewEncapsulation.None`
   - `changeDetection: ChangeDetectionStrategy.OnPush`
 - **Dependency Injection & Services**: Singleton services use `@Injectable({ providedIn: 'root' })` and `inject()` (never constructor parameter injection).
 - **Signals-First Reactivity**: Manage state using Angular Signals (`signal()`, `computed()`, `input()`, `output()`, `effect()`) so components remain compatible with `OnPush` and Zoneless change detection.
 - **Templates & Styles**: Always live in separate files (`templateUrl` / `styleUrl`). Never write inline `template:` or `styles:`.
-- **Colocated Unit Tests**: Keep `*.spec.ts` next to every component and service so `npm test -- --watch=false` remains green in local development and CI/CD.
+- **Colocated Unit Tests**: Keep `*.spec.ts` next to every component and service so `npm test -- --watch=false` remains green in local development and CI/CD (use `@angular/build:unit-test` with Vitest on new Angular 21–22+ projects rather than deprecated Karma).
 
 ## UI & Styling
 
@@ -70,11 +72,11 @@ Dependencies point inward only:
 ## Rendering, SEO & Core Web Vitals
 
 - **Crawlable SSR Routes**: Configure per-route rendering strategy in `src/app/app.routes.server.ts` using `RenderMode.Server` or `RenderMode.Prerender` for all public, indexable pages (reserve `RenderMode.Client` for authenticated dashboards only).
-- **Centralized Metadata & Canonical URLs**: Every routable page presenter MUST invoke `SeoService` (`core/service/seo.service.ts`) using Angular's `Title`, `Meta`, and `DOCUMENT` token to set page `<title>`, `meta[name="description"]`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`), Twitter Card tags, and `<link rel="canonical">` during SSR.
-- **Structured Data (JSON-LD)**: Render valid `application/ld+json` schemas on key landing/article/product pages via SSR-safe DOM manipulation (`DOCUMENT`) without bypassing sanitizer rules.
+- **Centralized Metadata & Canonical URLs**: Every routable page presenter MUST invoke `SeoService` (`core/service/seo.service.ts`) using Angular's `Title`, `Meta`, and `DOCUMENT` (imported from `@angular/core`) to set page `<title>`, `meta[name="description"]`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`), Twitter Card tags, and `<link rel="canonical">` during SSR.
+- **Structured Data (JSON-LD)**: Render valid `application/ld+json` schemas on key landing/article/product pages via SSR-safe DOM manipulation (`DOCUMENT` from `@angular/core`) without bypassing sanitizer rules.
 - **Semantic HTML & Crawlability**: Use proper landmark elements (`<header>`, `<main>`, `<nav>`, `<article>`, `<section>`, `<footer>`), enforce a single descriptive `<h1>` per page, and use real `<a routerLink="...">` / `<a href="...">` anchors for crawlable links (never `(click)` on `<div>`/`<span>` for navigation).
 - **Media & Core Web Vitals (LCP / CLS / INP)**: Use `NgOptimizedImage` (`ngSrc`) with explicit `width` and `height` to prevent CLS, mark above-the-fold hero images with `priority` for LCP, and use `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` and height-matched `@placeholder` blocks for below-the-fold sections.
-- **Browser Portability**: Browser-only APIs (`window`, `localStorage`, `matchMedia`, `ResizeObserver`, `IntersectionObserver`, `requestAnimationFrame`) run inside `afterNextRender()` or `isPlatformBrowser()` and clean up via `DestroyRef`. Never use OS- or Node.js-specific APIs (`fs`, `path`, Node `crypto`) in application or component code.
+- **Browser Portability**: Browser-only APIs (`window`, `localStorage`, `matchMedia`, `ResizeObserver`, `IntersectionObserver`, `requestAnimationFrame`) run inside `afterNextRender()`, `afterEveryRender()`, or `isPlatformBrowser()` and clean up via `DestroyRef`. NEVER use deprecated `afterRender()`, and never use OS- or Node.js-specific APIs (`fs`, `path`, Node `crypto`) in application or component code.
 
 ## Dependencies
 

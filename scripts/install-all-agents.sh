@@ -10,7 +10,7 @@ if [ ! -f "$REPO_ROOT/SKILL.md" ]; then
   exit 1
 fi
 
-echo "Installing $SKILL_NAME across all AI agents..."
+echo "Installing $SKILL_NAME (Angular 19-22+) across all AI agents..."
 
 AGENT_SKILL_DIRS=(
   "$HOME/.claude/skills/$SKILL_NAME"

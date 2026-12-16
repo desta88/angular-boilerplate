@@ -4,7 +4,7 @@
 
 `constitution.md` is the Single Source of Truth for:
 1. **Clean Architecture & Dependency Rules** (`presentation / shared -> core/service -> data -> core/domain`)
-2. **Angular 19+ Standards** (standalone default, `OnPush`, `ViewEncapsulation.None`, Signals-first, `inject()`, colocated `*.spec.ts`, root-scoped SCSS)
+2. **Angular 19–22+ Standards** (standalone default, `@if`/`@for`/`@switch` control flow, `DOCUMENT` from `@angular/core`, `OnPush`, `ViewEncapsulation.None`, Signals-first, `inject()`, colocated `*.spec.ts`, root-scoped SCSS)
 3. **SSR, SEO & Core Web Vitals** (`RenderMode`, `SeoService`, canonical/JSON-LD metadata, `NgOptimizedImage`, `isPlatformBrowser()`, `afterNextRender()`)
 4. **Zero-Trust Security Policy** (strict prohibition on reading `.env`/secrets, client-side API key bans, `DOMPurify` sanitization for `[innerHTML]`)
 
