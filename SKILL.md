@@ -12,12 +12,12 @@ This skill follows the open **Agent Skills** specification and works across Clau
 
 ## Reference Templates & Scripts
 
-All bundled files are one level deep relative to this skill directory:
+All bundled files sit directly under `references/` and `scripts/` in this skill directory:
 
-- `references/constitution.md` — Full Clean Architecture + Shell Layout, TDD, styling, SSR, SEO, and security constitution (Single Source of Truth).
-- `references/agents-bridge.md` — Lightweight pointer content used to wire `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, and `.github/copilot-instructions.md` to `constitution.md`.
-- `references/gitignore.template` — Hardened `.gitignore` blocking `.env`, keys, certificates, and local specs.
-- `references/env.example` — Non-secret public environment contract.
+- `references/constitution.md` — Single Source of Truth for Clean Architecture + Shell Layout, TDD, styling, SSR, SEO, and security rules.
+- `references/agents-bridge.md` — Pointer template wiring `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, and `.github/copilot-instructions.md` to `constitution.md`.
+- `references/gitignore.template` — Hardened `.gitignore` template blocking `.env`, keys, certificates, and local specs.
+- `references/env.example` — Non-secret public environment contract template.
 - `references/ci-cd.yml` — GitHub Actions CI/CD workflow (`main` push and PR validation with `npm test -- --watch=false`).
 - `scripts/install-all-agents.sh` — Offline global installer for macOS / Linux / Git Bash across all supported AI agents.
 - `scripts/install-all-agents.ps1` — Offline global installer for Windows PowerShell across all supported AI agents.
@@ -36,7 +36,10 @@ Check whether `modern-web-guidance` is already installed in the workspace or use
 Ask the user for the following details if not already provided:
 
 - `<app-name>`: Angular project name in `angular.json` (used for `dist/<app-name>/browser`).
-- `<deploy-target>`: Hosting platform (`cloudflare-pages`, `docker-cloud-run`, or `build-only` for custom/manual deployment).
+- `<deploy-target>`: Hosting platform behavior applied to `.github/workflows/ci-cd.yml`:
+  - `cloudflare-pages`: Keeps unit tests, Angular SSR build, and Cloudflare Pages Wrangler deployment on `main`.
+  - `docker-cloud-run`: Keeps unit tests, Angular build, and Docker image build/push + Cloud Run deployment on `main`.
+  - `build-only`: Keeps unit tests and `npm run build` validation on PRs and `main`, omitting platform-specific deployment steps.
 
 ### 2. Generate Core Boilerplate & Multi-Agent Bridge Files
 
@@ -50,15 +53,16 @@ Read the bundled templates in `references/` and create or update these files at 
    - `.github/copilot-instructions.md` (GitHub Copilot)
 3. `.gitignore` from `references/gitignore.template`.
 4. `.env.example` from `references/env.example`.
-5. `.github/workflows/ci-cd.yml` from `references/ci-cd.yml` (customize `<app-name>` and `<project-name>`, keeping `npm test -- --watch=false` active).
+5. `.github/workflows/ci-cd.yml` from `references/ci-cd.yml` (customize `<app-name>`, `<project-name>`, and `<deploy-target>` steps, keeping `npm test -- --watch=false` active).
 
 ### 3. Enforce Core Architectural, TDD, SEO & Security Invariants
 
-- **Clean Architecture + Shell Layout**: Enforce inward-only dependencies (`presentation / shared -> core/service -> data -> core/domain`). Keep `core/domain` pure TypeScript and `data` free of Angular/services. Keep `presentation/ui` for stateless UI components, `presentation/theme` for the global app shell, and `presentation/pages` for route feature groups.
-- **Mandatory TDD (`Red -> Green -> Refactor`) & `*.spec.ts`**: Every component, service, directive, pipe, and utility MUST have a colocated `*.spec.ts` file. Write or update the failing `*.spec.ts` test first (Red) before writing implementation code (Green), then refactor while keeping `npm test -- --watch=false` passing.
-- **Component & Style Standards**: Use explicit `ViewEncapsulation.None` and `ChangeDetectionStrategy.OnPush`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `inject()` DI, separate `.html`/`.scss` files, and root-tag scoped `.scss` rules (no `:host` or `::ng-deep`).
-- **SSR & SEO**: Configure `RenderMode.Server` or `RenderMode.Prerender` for indexable routes in `app.routes.server.ts`, manage `<title>`, meta descriptions, Open Graph, canonical URLs, and JSON-LD via `SeoService`, use `NgOptimizedImage` with `priority` on LCP hero images, and apply `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()`.
-- **Credential & XSS Protection**: Never read or log `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, or `credentials.json`. Never store secret keys in `src/environments/`. Sanitize dynamic HTML with `DOMPurify` before binding to `[innerHTML]`.
+Follow all detailed rules in `references/constitution.md`:
+
+- **Architecture & TDD**: Inward-only dependencies (`presentation / shared -> core/service -> data -> core/domain`), mandatory colocated `*.spec.ts` files for every component, service, directive, pipe, and utility, and strict `Red -> Green -> Refactor` execution (`npm test -- --watch=false`).
+- **Component & Styling**: Explicit `ViewEncapsulation.None` and `ChangeDetectionStrategy.OnPush`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `inject()` DI, separate `.html`/`.scss` files, and root-tag scoped `.scss` rules (no `:host` or `::ng-deep`).
+- **SSR & SEO**: Configure `RenderMode.Server` or `RenderMode.Prerender` in `app.routes.server.ts`, manage metadata/canonical/JSON-LD via `SeoService`, use `NgOptimizedImage` (`priority` on LCP hero images), and use `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()`.
+- **Security**: Never read or log `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, or `credentials.json`; never store secret keys in `src/environments/`; sanitize dynamic HTML with `DOMPurify` before `[innerHTML]`.
 
 ### 4. Guide Manual Secrets & Verification
 

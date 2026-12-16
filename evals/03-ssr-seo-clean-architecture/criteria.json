@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    "Places the page presenter in src/app/presentation/pages/about/landing/ and delegates metadata updates to SeoService without direct HttpClient or localStorage calls in the component.",
+    "Configures RenderMode.Server or RenderMode.Prerender for the /about route in app.routes.server.ts.",
+    "Imports DOCUMENT strictly from @angular/core rather than @angular/common when managing canonical links or JSON-LD structured data.",
+    "Uses semantic HTML landmarks (<main>, <section>) with a single <h1> and includes a colocated about-landing.component.spec.ts file."
+  ]
+}

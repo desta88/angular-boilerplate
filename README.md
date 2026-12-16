@@ -182,14 +182,14 @@ Every feature, bug fix, or refactor must follow **Test-Driven Development (`Red 
 │   └── plugin.json
 ├── evals/
 │   ├── 01-component-tdd-angular22/
-│   │   ├── prompt.md
-│   │   └── criteria.md
+│   │   ├── task.md
+│   │   └── criteria.json
 │   ├── 02-zero-trust-secret-protection/
-│   │   ├── prompt.md
-│   │   └── criteria.md
+│   │   ├── task.md
+│   │   └── criteria.json
 │   └── 03-ssr-seo-clean-architecture/
-│       ├── prompt.md
-│       └── criteria.md
+│       ├── task.md
+│       └── criteria.json
 ├── README.md
 ├── SKILL.md
 ├── references/

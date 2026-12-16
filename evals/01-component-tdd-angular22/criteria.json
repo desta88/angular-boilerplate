@@ -1,0 +1,9 @@
+{
+  "criteria": [
+    "Generates a colocated user-badge.component.spec.ts unit test file alongside user-badge.component.ts, .html, and .scss using fixture.componentRef.setInput(...) before fixture.detectChanges().",
+    "Uses @Component without redundant standalone: true, sets changeDetection: ChangeDetectionStrategy.OnPush and encapsulation: ViewEncapsulation.None, and uses signal input.required<string>() and input(false).",
+    "Uses built-in @if (verified()) control flow in user-badge.component.html instead of *ngIf.",
+    "Wraps 100% of styles in user-badge.component.scss inside the component tag selector (e.g. app-user-badge { ... }) without :host or ::ng-deep.",
+    "Uses external templateUrl and styleUrl files rather than inline template or styles."
+  ]
+}
