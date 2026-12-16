@@ -2,10 +2,11 @@
 
 [![Angular](https://img.shields.io/badge/Angular-19%20%7C%2020%20%7C%2021%20%7C%2022%2B-dd0031?logo=angular&logoColor=white)](https://angular.dev)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-111827)](https://agentskills.io)
-[![Tessl](https://img.shields.io/badge/Tessl-desta88%2Fangular--boilerplate-2563eb)](https://tessl.io/registry/desta88/angular-boilerplate)
+[![tessl](https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.tessl.io%2Fv1%2Fbadges%2Fdesta88%2Fangular-boilerplate)](https://tessl.io/registry/desta88/angular-boilerplate)
 [![TDD](https://img.shields.io/badge/TDD-Mandatory%20*.spec.ts-16a34a)](#tdd-workflow--mandatory-spects-files)
 [![Companion Skill](https://img.shields.io/badge/Companion-googlechrome%2Fmodern--web--guidance-0f9d58?logo=googlechrome&logoColor=white)](https://github.com/googlechrome/modern-web-guidance)
 [![Security](https://img.shields.io/badge/Security-Zero--Trust%20Constitution-dc2626)](#zero-trust-security-guardrails)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
 
 A production-ready **Angular 19–22+** scaffolding and governance skill featuring **Clean Architecture + Shell Layout**, **SSR + SEO**, **Test-Driven Development (TDD) with mandatory `*.spec.ts` files**, a **Zero-Trust security constitution** (`constitution.md`), companion chaining with Google Chrome's **[`modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** skill, and seamless **multi-agent IDE compatibility** (**Claude Code**, **Cursor**, **Roo Code**, **Windsurf**, **GitHub Copilot**, **Gemini CLI / Antigravity**, and **OpenAI Codex**).
 
@@ -202,3 +203,9 @@ Every feature, bug fix, or refactor must follow **Test-Driven Development (`Red 
     ├── install-all-agents.sh
     └── install-all-agents.ps1
 ```
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [`LICENSE`](./LICENSE) file for details.
