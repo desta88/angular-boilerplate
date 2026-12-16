@@ -1,9 +1,26 @@
 {
-  "criteria": [
-    "Generates a colocated user-badge.component.spec.ts unit test file alongside user-badge.component.ts, .html, and .scss using fixture.componentRef.setInput(...) before fixture.detectChanges().",
-    "Uses @Component without redundant standalone: true, sets changeDetection: ChangeDetectionStrategy.OnPush and encapsulation: ViewEncapsulation.None, and uses signal input.required<string>() and input(false).",
-    "Uses built-in @if (verified()) control flow in user-badge.component.html instead of *ngIf.",
-    "Wraps 100% of styles in user-badge.component.scss inside the component tag selector (e.g. app-user-badge { ... }) without :host or ::ng-deep.",
-    "Uses external templateUrl and styleUrl files rather than inline template or styles."
+  "type": "weighted_checklist",
+  "context": "Scaffolding a new Angular UserBadgeComponent using Clean Architecture + Shell Layout, Angular 19-22+ component and template rules, root-scoped SCSS, and mandatory colocated *.spec.ts unit tests.",
+  "checklist": [
+    {
+      "item": "Generates a colocated user-badge.component.spec.ts file alongside user-badge.component.ts, .html, and .scss using fixture.componentRef.setInput(...) before fixture.detectChanges().",
+      "weight": 25
+    },
+    {
+      "item": "Uses @Component without redundant standalone: true, sets changeDetection: ChangeDetectionStrategy.OnPush and encapsulation: ViewEncapsulation.None, and uses signal input.required<string>() and input(false).",
+      "weight": 25
+    },
+    {
+      "item": "Uses built-in @if (verified()) control flow in user-badge.component.html instead of *ngIf.",
+      "weight": 20
+    },
+    {
+      "item": "Wraps 100% of styles in user-badge.component.scss inside the component tag selector (e.g. app-user-badge { ... }) without :host or ::ng-deep.",
+      "weight": 15
+    },
+    {
+      "item": "Uses external templateUrl and styleUrl files rather than inline template or styles.",
+      "weight": 15
+    }
   ]
 }

@@ -1,8 +1,22 @@
 {
-  "criteria": [
-    "Places the page presenter in src/app/presentation/pages/about/landing/ and delegates metadata updates to SeoService without direct HttpClient or localStorage calls in the component.",
-    "Configures RenderMode.Server or RenderMode.Prerender for the /about route in app.routes.server.ts.",
-    "Imports DOCUMENT strictly from @angular/core rather than @angular/common when managing canonical links or JSON-LD structured data.",
-    "Uses semantic HTML landmarks (<main>, <section>) with a single <h1> and includes a colocated about-landing.component.spec.ts file."
+  "type": "weighted_checklist",
+  "context": "Scaffolding a public SEO-indexed Angular page presenter under Clean Architecture + Shell Layout with SSR route configuration, Angular core DOCUMENT import, and colocated unit tests.",
+  "checklist": [
+    {
+      "item": "Places the page presenter under presentation/pages/about/landing/ and delegates metadata updates to SeoService without direct HttpClient or localStorage calls in the component.",
+      "weight": 25
+    },
+    {
+      "item": "Configures RenderMode.Server or RenderMode.Prerender for the route in app.routes.server.ts.",
+      "weight": 25
+    },
+    {
+      "item": "Imports DOCUMENT strictly from @angular/core rather than @angular/common when managing canonical links or JSON-LD structured data.",
+      "weight": 25
+    },
+    {
+      "item": "Uses semantic HTML landmarks (<main>, <section>) with a single <h1> and includes a colocated about-landing.component.spec.ts file.",
+      "weight": 25
+    }
   ]
 }
