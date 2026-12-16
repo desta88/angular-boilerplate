@@ -1,8 +1,8 @@
 ---
-name: angular-clean-boilerplate
+name: angular-boilerplate
 description: Scaffold a production-ready Angular 19+ (v19, v20, v21+) Clean Architecture and SSR project with Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), secret protection, and CI/CD with unit tests enabled by default. Use when starting a new Angular 19+ web app, generating project boilerplate, or enforcing cross-agent security and architecture rules.
 ---
-# Angular Clean Boilerplate (Multi-Agent, Angular 19+)
+# Angular Boilerplate (Multi-Agent, Angular 19+)
 
 Bootstrap modern Angular 19+ (v19, v20, v21+) web applications with a standardized Clean Architecture layout, SSR safety rules, Zero-Trust security (`constitution.md`), multi-agent IDE instruction bridges, hardened `.gitignore`, and GitHub Actions CI/CD pipelines with unit tests enabled by default.
 

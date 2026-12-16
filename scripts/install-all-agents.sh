@@ -3,11 +3,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-SKILL_NAME="angular-clean-boilerplate"
-SKILL_DIR="$REPO_ROOT/skills/$SKILL_NAME"
+SKILL_NAME="angular-boilerplate"
 
-if [ ! -f "$SKILL_DIR/SKILL.md" ]; then
-  echo "Error: $SKILL_DIR/SKILL.md tidak ditemukan."
+if [ ! -f "$REPO_ROOT/SKILL.md" ]; then
+  echo "Error: $REPO_ROOT/SKILL.md tidak ditemukan."
   exit 1
 fi
 
@@ -24,9 +23,10 @@ AGENT_SKILL_DIRS=(
 )
 
 for dest in "${AGENT_SKILL_DIRS[@]}"; do
-  mkdir -p "$dest"
-  cp -R "$SKILL_DIR/"* "$dest/"
+  mkdir -p "$dest/references"
+  cp "$REPO_ROOT/SKILL.md" "$dest/SKILL.md"
+  cp -R "$REPO_ROOT/references/"* "$dest/references/"
   echo "[OK] Installed -> $dest"
 done
 
-echo "DONE! Skill aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot."
+echo "DONE! Skill $SKILL_NAME aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot."

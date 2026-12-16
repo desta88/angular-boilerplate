@@ -2,11 +2,10 @@ $ErrorActionPreference = "Stop"
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $ScriptDir
-$SkillName = "angular-clean-boilerplate"
-$SkillDir = Join-Path $RepoRoot "skills\$SkillName"
+$SkillName = "angular-boilerplate"
 
-if (-not (Test-Path (Join-Path $SkillDir "SKILL.md"))) {
-    Write-Error "File SKILL.md tidak ditemukan di $SkillDir"
+if (-not (Test-Path (Join-Path $RepoRoot "SKILL.md"))) {
+    Write-Error "File SKILL.md tidak ditemukan di $RepoRoot"
     exit 1
 }
 
@@ -23,11 +22,13 @@ $AgentSkillDirs = @(
 )
 
 foreach ($Dest in $AgentSkillDirs) {
-    if (-not (Test-Path $Dest)) {
-        New-Item -ItemType Directory -Path $Dest -Force | Out-Null
+    $RefDest = Join-Path $Dest "references"
+    if (-not (Test-Path $RefDest)) {
+        New-Item -ItemType Directory -Path $RefDest -Force | Out-Null
     }
-    Copy-Item -Path "$SkillDir\*" -Destination $Dest -Recurse -Force
+    Copy-Item -Path (Join-Path $RepoRoot "SKILL.md") -Destination (Join-Path $Dest "SKILL.md") -Force
+    Copy-Item -Path (Join-Path $RepoRoot "references\*") -Destination $RefDest -Recurse -Force
     Write-Host "[OK] Installed -> $Dest" -ForegroundColor Green
 }
 
-Write-Host "DONE! Skill aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot." -ForegroundColor Cyan
+Write-Host "DONE! Skill $SkillName aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot." -ForegroundColor Cyan

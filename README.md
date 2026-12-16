@@ -1,56 +1,40 @@
-# desta88 Multi-Agent Skills
+# Angular Boilerplate (Multi-Agent, Angular 19+)
 
-Koleksi **Multi-Agent Skills** berbasis standar terbuka (**Agent Skills Standard**), kompatibel lintas seluruh AI coding agent dan IDE:
-- **Claude Code**
-- **Cursor**
-- **Roo Code**
-- **Windsurf**
-- **GitHub Copilot**
-- **Gemini CLI / Antigravity**
-- **OpenAI Codex CLI**
+Standar boilerplate **Angular 19+ (v19, v20, v21+)** dengan **Clean Architecture + SSR**, kebijakan keamanan **Zero-Trust** (`constitution.md`), unit test aktif secara default, dan kompatibel lintas seluruh AI coding agent (Claude Code, Cursor, Roo Code, Windsurf, GitHub Copilot, Gemini CLI / Antigravity, Codex).
 
 ---
 
-## Cara Install (Multi-Agent)
+## Cara Install (1 Perintah)
 
-### Opsi 1: Via Tessl CLI (Otomatis Sinkron ke Semua Agent di Workspace)
+### Via Tessl CLI
 ```bash
-npx tessl i github:desta88/skills --skill angular-clean-boilerplate
+npx tessl i github:desta88/angular-boilerplate
 ```
 
-### Opsi 2: Via Open Agent Skills CLI (Pilih Agent Secara Interaktif / Global)
+### Via Open Agent Skills CLI (`skills.sh`)
 ```bash
-npx skills add desta88/skills --skill angular-clean-boilerplate
+npx skills add desta88/angular-boilerplate
 ```
 
-### Opsi 3: Via Installer Script Lokal (Windows / macOS / Linux)
-Jika clone repository ini secara lokal, jalankan skrip installer untuk menyalin skill ke seluruh direktori global (`~/.claude`, `~/.cursor`, `~/.roo`, `~/.windsurf`, `~/.gemini`, `~/.codex`, `~/.github`):
-- **macOS / Linux / Git Bash:** `bash scripts/install-all-agents.sh`
+### Via Skrip Offline (Windows / macOS / Linux)
 - **Windows (PowerShell):** `powershell -ExecutionPolicy Bypass -File scripts\install-all-agents.ps1`
+- **macOS / Linux / Git Bash:** `bash scripts/install-all-agents.sh`
 
 ---
 
-## Fitur Utama Boilerplate
-
-1. **Standar `SKILL.md` Universal**: Tidak bergantung pada tool khusus satu vendor AI.
-2. **Single Source of Truth (`constitution.md`) + Auto-Bridge**: Otomatis membuat file jembatan untuk setiap IDE (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, `.github/copilot-instructions.md`) yang semuanya merujuk ke `constitution.md`.
-3. **Unit Tests Aktif Secara Default**: Pipeline CI/CD (`ci-cd.yml`) dan verifikasi lokal menjalankan `npm test -- --watch=false` serta `npm run build` secara default.
-
-## Struktur Repository
+## Isi Repository
 
 ```text
 .
 ├── README.md
-├── scripts/
-│   ├── install-all-agents.sh
-│   └── install-all-agents.ps1
-└── skills/
-    └── angular-clean-boilerplate/
-        ├── SKILL.md
-        └── references/
-            ├── constitution.md
-            ├── agents-bridge.md
-            ├── gitignore.template
-            ├── env.example
-            └── ci-cd.yml
+├── SKILL.md
+├── references/
+│   ├── constitution.md
+│   ├── agents-bridge.md
+│   ├── gitignore.template
+│   ├── env.example
+│   └── ci-cd.yml
+└── scripts/
+    ├── install-all-agents.sh
+    └── install-all-agents.ps1
 ```
