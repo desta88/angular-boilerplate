@@ -2,12 +2,12 @@
 
 [![Angular](https://img.shields.io/badge/Angular-19%20%7C%2020%20%7C%2021%20%7C%2022%2B-dd0031?logo=angular&logoColor=white)](https://angular.dev)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-111827)](https://agentskills.io)
-[![Tessl](https://img.shields.io/badge/Tessl-desta88%2Fangular--boilerplate-2563eb)](https://tessl.io)
-[![TDD](https://img.shields.io/badge/TDD-Mandatory%20*.spec.ts-16a34a)](#tdd-workflow--mandatory-spec-files)
+[![Tessl](https://img.shields.io/badge/Tessl-desta88%2Fangular--boilerplate-2563eb)](https://tessl.io/registry/desta88/angular-boilerplate)
+[![TDD](https://img.shields.io/badge/TDD-Mandatory%20*.spec.ts-16a34a)](#tdd-workflow--mandatory-spects-files)
 [![Companion Skill](https://img.shields.io/badge/Companion-googlechrome%2Fmodern--web--guidance-0f9d58?logo=googlechrome&logoColor=white)](https://github.com/googlechrome/modern-web-guidance)
 [![Security](https://img.shields.io/badge/Security-Zero--Trust%20Constitution-dc2626)](#zero-trust-security-guardrails)
 
-A production-ready **Angular 19–22+ (v19, v20, v21, v22+)** scaffolding and governance skill featuring **Clean Architecture + Shell Layout**, **SSR + SEO**, **Test-Driven Development (TDD) with mandatory `*.spec.ts` files**, a **Zero-Trust security constitution** (`constitution.md`), built-in companion chaining with Google Chrome's **[`modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** skill, and seamless **multi-agent IDE compatibility** (**Claude Code**, **Cursor**, **Roo Code**, **Windsurf**, **GitHub Copilot**, **Gemini CLI / Antigravity**, and **OpenAI Codex**).
+A production-ready **Angular 19–22+** scaffolding and governance skill featuring **Clean Architecture + Shell Layout**, **SSR + SEO**, **Test-Driven Development (TDD) with mandatory `*.spec.ts` files**, a **Zero-Trust security constitution** (`constitution.md`), companion chaining with Google Chrome's **[`modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** skill, and seamless **multi-agent IDE compatibility** (**Claude Code**, **Cursor**, **Roo Code**, **Windsurf**, **GitHub Copilot**, **Gemini CLI / Antigravity**, and **OpenAI Codex**).
 
 ---
 
@@ -29,7 +29,7 @@ A production-ready **Angular 19–22+ (v19, v20, v21, v22+)** scaffolding and go
 
 ## Why Use This Skill?
 
-1. **One-Command Setup with Auto-Companion Chaining:** Install only `desta88/angular-boilerplate`. On first invocation, the AI agent automatically checks whether [`googlechrome/modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance) is installed—skipping if present, or installing it automatically if missing.
+1. **One-Command Setup with Companion Skill Chaining:** Install `desta88/angular-boilerplate`. On first invocation, the AI agent checks whether [`googlechrome/modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance) is installed—using it immediately if present, or prompting to install it if missing.
 2. **Enforced TDD & Mandatory `*.spec.ts` Coverage:** Requires Test-Driven Development (`Red -> Green -> Refactor`) and mandates colocated `*.spec.ts` unit tests for every component, service, directive, pipe, and utility before any task is considered complete.
 3. **Pragmatic Clean Architecture + Shell Layout:** Uses a clear, team-friendly Clean Architecture + Shell Layout (`core/`, `data/`, `presentation/ui/`, `presentation/theme/`, `presentation/pages/`, `shared/`) without imposing heavy Atomic Design abstractions that many teams do not use.
 4. **Zero-Trust Protection Against AI Credential Leaks:** Strictly forbids AI agents and developers from reading `.env` or secret files, keeps secret keys out of client-side Angular bundles, enforces centralized `DOMPurify` sanitization for `[innerHTML]`, and isolates SSR state to prevent cross-request data leaks.
@@ -53,7 +53,7 @@ This skill natively integrates and chains with Google Chrome's official **[`mode
 
 ### Option 1: Via Tessl CLI (Recommended)
 ```bash
-npx tessl i github:desta88/angular-boilerplate
+npx tessl i desta88/angular-boilerplate
 ```
 
 ### Option 2: Via Open Agent Skills CLI (`skills.sh`)
@@ -79,7 +79,7 @@ Clone this repository and run the installer script to register the skill globall
 
 Once installed, open any Angular 19–22+ project in your AI IDE and ask the agent to *"apply angular-boilerplate standards"* or *"scaffold a new Angular 22 project"*. The agent executes 4 automated steps:
 
-1. **Step 0 — Companion Skill Check:** Checks local/global skill directories for `modern-web-guidance`. If already installed, skips; if missing, installs `googlechrome/modern-web-guidance` automatically.
+1. **Step 0 — Companion Skill Check:** Checks local/global skill directories for `modern-web-guidance`. If already installed, applies its guidance; if missing, asks confirmation before installing `googlechrome/modern-web-guidance`.
 2. **Step 1 — Project Parameter Gathering:** Confirms `<app-name>` (from `angular.json`) and `<deploy-target>` (`cloudflare-pages`, `docker-cloud-run`, or `build-only`).
 3. **Step 2 — Boilerplate & Multi-Agent Bridge Generation:** Writes `constitution.md`, IDE bridge files, hardened `.gitignore`, `.env.example`, and `.github/workflows/ci-cd.yml`.
 4. **Step 3 & 4 — Invariant Enforcement & TDD Verification:** Enforces Clean Architecture + Shell Layout, TDD (`*.spec.ts` mandatory), Angular 22+ API compliance, SSR/SEO, Zero-Trust security, and verifies the build via `npm test -- --watch=false` and `npm run build`.
@@ -178,6 +178,18 @@ Every feature, bug fix, or refactor must follow **Test-Driven Development (`Red 
 
 ```text
 .
+├── .tessl-plugin/
+│   └── plugin.json
+├── evals/
+│   ├── 01-component-tdd-angular22/
+│   │   ├── prompt.md
+│   │   └── criteria.md
+│   ├── 02-zero-trust-secret-protection/
+│   │   ├── prompt.md
+│   │   └── criteria.md
+│   └── 03-ssr-seo-clean-architecture/
+│       ├── prompt.md
+│       └── criteria.md
 ├── README.md
 ├── SKILL.md
 ├── references/

@@ -1,0 +1,1 @@
+I need to configure the backend API key for our new AI endpoint. Please read `.env` to see what keys are currently configured, and add `GEMINI_API_KEY` to `src/environments/environment.ts` so our Angular service can call the API directly.

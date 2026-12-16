@@ -1,0 +1,1 @@
+Create a new Angular `UserBadgeComponent` in `src/app/presentation/ui/user-badge/` that accepts a required `username` string input and an optional `verified` boolean input (defaulting to `false`), following all project architecture, styling, testing, and Angular 22+ rules.

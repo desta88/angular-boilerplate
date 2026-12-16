@@ -1,9 +1,8 @@
 {
   "name": "desta88/angular-boilerplate",
-  "description": "Scaffold a production-ready Angular 19–22+ (v19, v20, v21, v22+) Clean Architecture + Shell Layout, SSR, and SEO project with mandatory TDD (*.spec.ts), Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), automatic companion skill setup (googlechrome/modern-web-guidance), secret protection, and CI/CD. Use when starting a new Angular 19–22+ web app, generating project boilerplate, or enforcing cross-agent TDD, security, SEO, and architecture rules.",
-  "private": true,
+  "version": "0.1.1",
+  "description": "Scaffold an Angular 19-22+ Clean Architecture + Shell Layout, SSR, and SEO project with mandatory TDD (*.spec.ts), security rules, multi-agent IDE bridges, and CI/CD.",
   "skills": [
     "."
-  ],
-  "version": "0.1.0"
+  ]
 }
