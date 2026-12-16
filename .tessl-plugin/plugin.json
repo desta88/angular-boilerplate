@@ -1,6 +1,6 @@
 {
   "name": "desta88/angular-boilerplate",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Scaffold an Angular 19-22+ Clean Architecture + Shell Layout, SSR, and SEO project with mandatory TDD (*.spec.ts), security rules, multi-agent IDE bridges, and CI/CD.",
   "skills": [
     "."

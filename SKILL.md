@@ -8,11 +8,11 @@ Bootstrap Angular 19–22+ web applications with a Clean Architecture + Shell La
 
 ## Compatibility
 
-This skill follows the open **Agent Skills** specification and works across Claude Code, Cursor, Roo Code, Windsurf, GitHub Copilot, Gemini CLI / Antigravity, and OpenAI Codex.
+Works across Claude Code, Cursor, Roo Code, Windsurf, GitHub Copilot, Gemini CLI / Antigravity, and OpenAI Codex under the Agent Skills specification.
 
 ## Reference Templates & Scripts
 
-All bundled files sit directly under `references/` and `scripts/` in this skill directory:
+Bundled files one level deep in this skill directory:
 
 - `references/constitution.md` — Single Source of Truth for Clean Architecture + Shell Layout, TDD, styling, SSR, SEO, and security rules.
 - `references/agents-bridge.md` — Pointer template wiring `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, and `.github/copilot-instructions.md` to `constitution.md`.
@@ -67,7 +67,7 @@ Follow all detailed rules in `references/constitution.md`:
 ### 4. Guide Manual Secrets & Verification
 
 1. Instruct the user to configure deployment secrets in GitHub (**Settings -> Secrets and variables -> Actions**) and never commit them to the repo.
-2. Verify locally with `npm test -- --watch=false` and `npm run build` before pushing to `main`.
+2. Verify locally with `npm test -- --watch=false` and `npm run build` before pushing to `main`. If tests or the build fail, fix the underlying issue and re-run verification before pushing.
 
 ## Gotchas
 

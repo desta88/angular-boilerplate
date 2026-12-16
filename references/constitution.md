@@ -93,34 +93,37 @@ Dependencies point inward only:
 
 ## Security & Zero-Trust Policy (IDE-Agnostic Constitution)
 
-> **MANDATORY FOR ALL AI AGENTS & DEVELOPERS:** Aturan di bawah ini berlaku mutlak terlepas dari IDE atau AI assistant yang digunakan.
 
-### 1. Larangan Akses File Sensitif & Credential
-- **DILARANG KERAS** membaca, membuka, mem-parse, atau menampilkan isi file environment dan rahasia: `.env`, `.env.*` (kecuali `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, `credentials.json`, atau file konfigurasi lokal yang berisi secret.
-- **DILARANG** menjalankan perintah terminal untuk menginspeksi environment/secret seperti `cat .env`, `printenv`, `env`, `echo $SECRET`, atau `wrangler secret list`.
-- **DILARANG** menyisipkan, me-log, atau menuliskan API key, token, password, atau secret ke dalam kode sumber, komentar, file test (`.spec.ts`), maupun output chat.
-- Jika membutuhkan variabel environment baru, AI agent **HANYA** boleh menambahkan nama key dengan nilai placeholder kosong/dummy di `.env.example` dan meminta developer mengisinya secara manual.
+## Zero-Trust Security Constitution (AI Agents & Application Code)
 
-### 2. Batas Keamanan Client-Side Angular (Frontend Boundary)
-- Kode Angular berjalan di browser publik; **TIDAK BOLEH** ada secret key (LLM provider API key, admin secret, database credential, service role key) di dalam `src/environments/`, service, maupun komponen.
-- Seluruh request ke model AI atau API eksternal yang membutuhkan secret key **WAJIB** melewati backend proxy (Cloudflare Workers / API Gateway).
-- Pastikan `.env`, `.env.*`, `.dev.vars`, dan `.wrangler/` selalu tercatat di `.gitignore`. Dilarang melakukan `git add -f` pada file rahasia.
+> **MANDATORY FOR ALL AI AGENTS & DEVELOPERS:** The rules below apply strictly regardless of which IDE or AI assistant is used.
 
-### 3. Sanitasi XSS & Keamanan Rendering Output Dynamic/AI
-- **DILARANG** menggunakan `DomSanitizer.bypassSecurityTrustHtml()`, `bypassSecurityTrustScript()`, `bypassSecurityTrustUrl()`, atau `bypassSecurityTrustResourceUrl()` kecuali melalui fungsi sanitasi terpusat yang telah diaudit.
-- Semua respons teks/Markdown dinamis yang dirender ke DOM (`[innerHTML]`) **WAJIB** disanitasi terlebih dahulu (menggunakan library seperti `DOMPurify` dengan allowlist tag HTML yang ketat).
-- Blokir URL berbahaya (`javascript:`, `data:text/html`) dan batasi pemuatan gambar eksternal tak dikenal pada Markdown parser.
-- Semua tautan eksternal dengan `target="_blank"` **WAJIB** menyertakan `rel="noopener noreferrer"`.
+### 1. Secret & Environment File Protection (Zero-Trust)
+- **STRICTLY FORBIDDEN** to read, open, parse, or display the contents of environment or secret files: `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, `credentials.json`, or any local configuration file containing secrets.
+- **STRICTLY FORBIDDEN** to run terminal commands to inspect environment variables or secrets, such as `cat .env`, `printenv`, `env`, `echo $SECRET`, or `wrangler secret list`.
+- **STRICTLY FORBIDDEN** to embed, log, or write API keys, tokens, passwords, or secrets into source code, comments, test files (`*.spec.ts`), or chat output.
+- If a new environment variable is needed, the AI agent may **ONLY** add the key name with an empty or dummy placeholder value in `.env.example` and ask the developer to populate real values manually.
 
-### 4. Manajemen Sesi, Token & Privasi Data
-- **DILARANG** menyimpan token autentikasi sensitif jangka panjang di `localStorage` atau `sessionStorage` jika tersedia `HttpOnly; Secure; SameSite` cookie dari backend.
-- **DILARANG** mencetak data sensitif pengguna, header `Authorization`, atau token sesi ke `console.log` / `console.error` pada build production.
+### 2. Angular Client-Side Security Boundary (Frontend Boundary)
+- Angular code runs in a public browser; **NO** secret keys (LLM provider API keys, admin secrets, database credentials, or service role keys) are allowed inside `src/environments/`, services, or components.
+- All requests to AI models or external APIs that require secret keys **MUST** go through a backend proxy (such as Cloudflare Workers or an API Gateway).
+- Ensure `.env`, `.env.*`, `.dev.vars`, and `.wrangler/` remain listed in `.gitignore`. Never run `git add -f` on secret files.
 
-### 5. Keamanan SSR & Isolasi State
-- **DILARANG** menyimpan state spesifik pengguna di variabel global/module-level di luar siklus hidup Angular Dependency Injection untuk mencegah kebocoran data antar-pengguna (*cross-request state pollution*).
-- Akses ke API khusus browser (`window`, `document`, `localStorage`, `navigator`) **WAJIB** dibungkus dengan `isPlatformBrowser(this.platformId)` atau `afterNextRender()`.
+### 3. XSS Sanitization & Dynamic / AI Output Security
+- **STRICTLY FORBIDDEN** to call `DomSanitizer.bypassSecurityTrustHtml()`, `bypassSecurityTrustScript()`, `bypassSecurityTrustUrl()`, or `bypassSecurityTrustResourceUrl()` except through a centralized, audited sanitization helper.
+- All dynamic text or Markdown rendered into the DOM (`[innerHTML]`) **MUST** be sanitized first (using a library such as `DOMPurify` with a strict HTML tag allowlist).
+- Block dangerous URLs (`javascript:`, `data:text/html`) and restrict untrusted external image loading in Markdown parsers.
+- All external links with `target="_blank"` **MUST** include `rel="noopener noreferrer"`.
+
+### 4. Session Management, Tokens & Data Privacy
+- **STRICTLY FORBIDDEN** to store long-lived sensitive authentication tokens in `localStorage` or `sessionStorage` when an `HttpOnly; Secure; SameSite` cookie from the backend is available.
+- **STRICTLY FORBIDDEN** to print sensitive user data, `Authorization` headers, or session tokens to `console.log` or `console.error` in production builds.
+
+### 5. SSR Security & State Isolation
+- **STRICTLY FORBIDDEN** to store user-specific state in global or module-level variables outside the Angular Dependency Injection lifecycle to prevent cross-request state pollution.
+- Access to browser-only APIs (`window`, `document`, `localStorage`, `navigator`) **MUST** be wrapped with `isPlatformBrowser(this.platformId)` or `afterNextRender()`.
 
 ## Verification
 
-- Before finishing any task, verify that every created/modified implementation file has a colocated `*.spec.ts` file, then run `npm test -- --watch=false` and `npm run build`.
+- Before finishing any task, verify that every created or modified implementation file has a colocated `*.spec.ts` file, then run `npm test -- --watch=false` and `npm run build`.
 - There must be no missing `*.spec.ts` files, no failing unit tests, no TypeScript errors, and no SSR hydration errors.
