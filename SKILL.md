@@ -1,32 +1,44 @@
 ---
 name: angular-boilerplate
-description: Scaffold a production-ready Angular 19+ (v19, v20, v21+) Clean Architecture and SSR project with Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), secret protection, and CI/CD with unit tests enabled by default. Use when starting a new Angular 19+ web app, generating project boilerplate, or enforcing cross-agent security and architecture rules.
+description: Scaffold a production-ready Angular 19+ (v19, v20, v21+) Clean Architecture, SSR, and SEO project with Zero-Trust security constitution, multi-agent IDE bridges (AGENTS.md, CLAUDE.md, Cursor, Copilot, Roo, Gemini, Codex), automatic companion skill setup (googlechrome/modern-web-guidance), secret protection, and CI/CD with unit tests enabled by default. Use when starting a new Angular 19+ web app, generating project boilerplate, or enforcing cross-agent security, SEO, and architecture rules.
 ---
 # Angular Boilerplate (Multi-Agent, Angular 19+)
 
-Bootstrap modern Angular 19+ (v19, v20, v21+) web applications with a standardized Clean Architecture layout, SSR safety rules, Zero-Trust security (`constitution.md`), multi-agent IDE instruction bridges, hardened `.gitignore`, and GitHub Actions CI/CD pipelines with unit tests enabled by default.
+Bootstrap modern Angular 19+ (v19, v20, v21+) web applications with a standardized Clean Architecture layout, SSR & SEO rules, Zero-Trust security (`constitution.md`), multi-agent IDE instruction bridges, hardened `.gitignore`, and GitHub Actions CI/CD pipelines with unit tests enabled by default.
 
 ## Compatibility
 
-This skill follows the open **Agent Skills** specification and is vendor-agnostic. Execute all steps using standard file read/write operations and terminal commands available in your current environment (Claude Code, Cursor, Roo Code, Windsurf, GitHub Copilot, Gemini CLI / Antigravity, or OpenAI Codex).
+This skill follows the open **Agent Skills** specification and is vendor-agnostic across Claude Code, Cursor, Roo Code, Windsurf, GitHub Copilot, Gemini CLI / Antigravity, and OpenAI Codex.
 
 ## When to Use
 
-- Starting a new Angular 19+ project and needing a standard Clean Architecture and security constitution.
+- Starting a new Angular 19+ project and needing a standard Clean Architecture, SEO, and security constitution.
 - Setting up automated GitHub Actions CI/CD deployment (`main` branch and PR validation) with unit tests enabled for Cloudflare Pages, Docker/Cloud Run, or custom hosting.
-- Hardening an existing Angular 19+ repository against AI agent credential leaks, XSS, and SSR state pollution across all team IDEs.
+- Hardening an existing Angular 19+ repository against AI agent credential leaks, XSS, SEO misconfigurations, and SSR state pollution across all team IDEs.
 
 ## Reference Templates
 
 Bundled reference templates are located in `references/` relative to this skill directory:
 
-- `references/constitution.md` — Full Angular 19+ Clean Architecture, styling, SSR, and Zero-Trust security constitution (Single Source of Truth).
+- `references/constitution.md` — Full Angular 19+ Clean Architecture, styling, SSR, SEO, and Zero-Trust security constitution (Single Source of Truth).
 - `references/agents-bridge.md` — Lightweight pointer content used to wire `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/constitution.mdc`, and `.github/copilot-instructions.md` to `constitution.md`.
 - `references/gitignore.template` — Hardened `.gitignore` blocking `.env`, keys, certificates, and local specs.
 - `references/env.example` — Non-secret public environment contract.
 - `references/ci-cd.yml` — GitHub Actions CI/CD workflow (`main` push and PR validation with `npm test -- --watch=false` enabled by default).
 
 ## Steps
+
+### 0. Ensure Companion Skill (`googlechrome/modern-web-guidance`)
+
+Before scaffolding or auditing, check whether `modern-web-guidance` is already installed in the workspace or user skill directories (e.g., `.tessl/`, `.agents/`, `.claude/skills/`, `.cursor/skills/`, `.roo/skills/`, `.codeium/windsurf/skills/`, `.gemini/antigravity/skills/`, `.codex/skills/`, or `.copilot/skills/`):
+
+1. **If `modern-web-guidance` already exists**: Skip installation and proceed directly to Step 1.
+2. **If `modern-web-guidance` is missing**: Automatically install it once so Core Web Vitals, semantic HTML, accessibility, and modern Web API guidance are available alongside Angular SSR rules:
+   - If `.tessl/` exists in the workspace (or Tessl CLI was used), run:
+     `npx tessl i github:googlechrome/modern-web-guidance`
+   - Otherwise, run:
+     `npx skills add googlechrome/modern-web-guidance -y`
+   - If the terminal is offline or `npx` fails, log a non-blocking warning and continue to Step 1 without failing the task.
 
 ### 1. Gather Project Parameters
 
@@ -49,11 +61,11 @@ Read the bundled templates in `references/` and create or update these files at 
 4. `.env.example` from `references/env.example`.
 5. `.github/workflows/ci-cd.yml` from `references/ci-cd.yml` (customize `<app-name>` and `<project-name>`, keeping `npm test -- --watch=false` active in CI/CD).
 
-### 3. Enforce Core Architectural & Security Invariants
+### 3. Enforce Core Architectural, SEO & Security Invariants
 
 - **Clean Architecture Dependency Rule**: Inward-only dependencies (`presentation / shared -> core/service -> data -> core/domain`). Keep `core/domain` pure TypeScript and `data` free of Angular/services.
 - **Angular 19+ Component Standards**: Standalone by default (omit redundant `standalone: true`), explicit `ViewEncapsulation.None` and `ChangeDetectionStrategy.OnPush`, Signals-first reactivity (`signal()`, `computed()`, `input()`, `output()`), `inject()` DI, colocated `*.spec.ts` unit tests, and root-tag scoped `.scss` files (no `:host` or `::ng-deep`).
-- **SSR & Browser Portability**: Configure `RenderMode` in `app.routes.server.ts`, use `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()`, and guard browser APIs with `afterNextRender()` or `isPlatformBrowser()`.
+- **SSR, SEO & Core Web Vitals**: Configure `RenderMode.Server` or `RenderMode.Prerender` for indexable routes in `app.routes.server.ts`, manage `<title>`, meta description, Open Graph, canonical `<link rel="canonical">`, and JSON-LD structured data via `SeoService`, use `NgOptimizedImage` with `priority` on LCP hero images, and apply `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` for below-the-fold content. Apply `modern-web-guidance` rules when building or auditing web pages.
 - **Zero-Trust Security**: Never read or log `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `*.pem`, `*.key`, `*.cert`, or `credentials.json`. Never store secret keys in `src/environments/`. Sanitize dynamic Markdown/AI output with `DOMPurify` before binding to `[innerHTML]`.
 
 ### 4. Guide Manual Secrets & Verification

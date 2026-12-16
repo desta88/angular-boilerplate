@@ -29,4 +29,12 @@ for dest in "${AGENT_SKILL_DIRS[@]}"; do
   echo "[OK] Installed -> $dest"
 done
 
-echo "DONE! Skill $SKILL_NAME aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot."
+# Auto-check & install companion skill: googlechrome/modern-web-guidance
+if [ -d "$HOME/.claude/skills/modern-web-guidance" ] || [ -d "$HOME/.agents/skills/modern-web-guidance" ] || [ -d ".tessl" ]; then
+  echo "[SKIP] Companion skill modern-web-guidance sudah terpasang atau dikelola workspace."
+elif command -v npx >/dev/null 2>&1; then
+  echo "[INFO] Memasang companion skill googlechrome/modern-web-guidance..."
+  npx -y skills add googlechrome/modern-web-guidance -g -y || true
+fi
+
+echo "DONE! Skill $SKILL_NAME aktif di semua AI agent."

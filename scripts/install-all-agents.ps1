@@ -31,4 +31,16 @@ foreach ($Dest in $AgentSkillDirs) {
     Write-Host "[OK] Installed -> $Dest" -ForegroundColor Green
 }
 
-Write-Host "DONE! Skill $SkillName aktif di Claude Code, Cursor, Roo Code, Windsurf, Gemini/Antigravity, Codex, dan Copilot." -ForegroundColor Cyan
+# Auto-check & install companion skill: googlechrome/modern-web-guidance
+if ((Test-Path "$HOME\.claude\skills\modern-web-guidance") -or (Test-Path "$HOME\.agents\skills\modern-web-guidance")) {
+    Write-Host "[SKIP] Companion skill modern-web-guidance sudah terpasang." -ForegroundColor DarkGray
+} elseif (Get-Command npx -ErrorAction SilentlyContinue) {
+    Write-Host "[INFO] Memasang companion skill googlechrome/modern-web-guidance..." -ForegroundColor Yellow
+    try {
+        npx -y skills add googlechrome/modern-web-guidance -g -y
+    } catch {
+        Write-Host "[WARN] Gagal mengunduh companion skill (lewati)." -ForegroundColor DarkYellow
+    }
+}
+
+Write-Host "DONE! Skill $SKILLName aktif di semua AI agent." -ForegroundColor Cyan

@@ -1,4 +1,4 @@
-# Project Constitution (Angular 19+ Clean Architecture + SSR + Zero-Trust)
+# Project Constitution (Angular 19+ Clean Architecture + SSR + SEO + Zero-Trust)
 
 Project-specific rules that apply to every change across Angular 19+ (v19, v20, v21+) codebases. These rules are absolute.
 
@@ -67,12 +67,14 @@ Dependencies point inward only:
 - **Mobile-First & Zero Overflow**: Write base CSS for `< 640px` first, scale up with `min-width` media queries, and apply `min-width: 0` on Grid/Flex children.
 - **Tokens & Theme**: Use CSS custom properties in `src/styles.scss` (`html.dark` for dark mode). Never hard-code theme colors or `.dark` selectors inside component `.scss`.
 
-## Rendering & Browser Portability
+## Rendering, SEO & Core Web Vitals
 
-- Configure per-route rendering strategy in `src/app/app.routes.server.ts` using `RenderMode`.
-- Use `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` for below-the-fold sections that must remain in SSR HTML, paired with height-matched `@placeholder` blocks.
-- Browser-only APIs (`window`, `localStorage`, `matchMedia`, `ResizeObserver`, `IntersectionObserver`, `requestAnimationFrame`) run inside `afterNextRender()` or `isPlatformBrowser()` and clean up via `DestroyRef`.
-- Do not use OS- or Node.js-specific APIs (`fs`, `path`, Node `crypto`) in application or component code.
+- **Crawlable SSR Routes**: Configure per-route rendering strategy in `src/app/app.routes.server.ts` using `RenderMode.Server` or `RenderMode.Prerender` for all public, indexable pages (reserve `RenderMode.Client` for authenticated dashboards only).
+- **Centralized Metadata & Canonical URLs**: Every routable page presenter MUST invoke `SeoService` (`core/service/seo.service.ts`) using Angular's `Title`, `Meta`, and `DOCUMENT` token to set page `<title>`, `meta[name="description"]`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`), Twitter Card tags, and `<link rel="canonical">` during SSR.
+- **Structured Data (JSON-LD)**: Render valid `application/ld+json` schemas on key landing/article/product pages via SSR-safe DOM manipulation (`DOCUMENT`) without bypassing sanitizer rules.
+- **Semantic HTML & Crawlability**: Use proper landmark elements (`<header>`, `<main>`, `<nav>`, `<article>`, `<section>`, `<footer>`), enforce a single descriptive `<h1>` per page, and use real `<a routerLink="...">` / `<a href="...">` anchors for crawlable links (never `(click)` on `<div>`/`<span>` for navigation).
+- **Media & Core Web Vitals (LCP / CLS / INP)**: Use `NgOptimizedImage` (`ngSrc`) with explicit `width` and `height` to prevent CLS, mark above-the-fold hero images with `priority` for LCP, and use `@defer (on viewport; hydrate on viewport)` with `withIncrementalHydration()` and height-matched `@placeholder` blocks for below-the-fold sections.
+- **Browser Portability**: Browser-only APIs (`window`, `localStorage`, `matchMedia`, `ResizeObserver`, `IntersectionObserver`, `requestAnimationFrame`) run inside `afterNextRender()` or `isPlatformBrowser()` and clean up via `DestroyRef`. Never use OS- or Node.js-specific APIs (`fs`, `path`, Node `crypto`) in application or component code.
 
 ## Dependencies
 
