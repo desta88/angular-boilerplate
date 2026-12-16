@@ -1,0 +1,11 @@
+# AI Agent & IDE Instructions
+
+> **MANDATORY FOR ALL AI AGENTS & DEVELOPERS:** Before reading, planning, editing, or running any command in this repository, you MUST read and strictly obey [`constitution.md`](./constitution.md).
+
+`constitution.md` is the Single Source of Truth for:
+1. **Clean Architecture & Dependency Rules** (`presentation / shared -> core/service -> data -> core/domain`)
+2. **Angular 19+ Standards** (standalone default, `OnPush`, `ViewEncapsulation.None`, Signals-first, `inject()`, colocated `*.spec.ts`, root-scoped SCSS)
+3. **SSR & Hydration Safety** (`RenderMode`, `isPlatformBrowser()`, `afterNextRender()`)
+4. **Zero-Trust Security Policy** (strict prohibition on reading `.env`/secrets, client-side API key bans, `DOMPurify` sanitization for `[innerHTML]`)
+
+Where any generic default conflicts with `constitution.md`, `constitution.md` wins.
